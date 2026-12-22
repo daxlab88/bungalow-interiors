@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taupe &amp; Bronze — Bungalow Interiors</title>
+<meta name="description" content="Explore 32 interior renderings of a two-storey bungalow, from a private cinema to suites finished in pale oak, taupe and bronze.">
+<meta name="theme-color" content="#32271e">
+<meta property="og:title" content="Taupe &amp; Bronze — Bungalow Interiors">
+<meta property="og:description" content="A two-storey bungalow in 32 views. Explore the rooms, finishes and lighting.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://daxlab88.github.io/bungalow-interiors/images/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="images/02a.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script src="gallery.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2M7 7l5-5 5 5M6 10H4v11h16V10h-2"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="arch" viewBox="0 0 36 38"><path d="M2 36V18a16 16 0 0 1 32 0v18H2Zm6 0V18a10 10 0 0 1 20 0v18m-14 0V18a4 4 0 0 1 8 0v18"/></symbol>
+</svg>
+<main>
+<section class="hero" id="top" aria-label="Selected interiors">
+<button id="cover" aria-label="Enlarge featured room"><img id="hero-photo" fetchpriority="high" src="images/02a.webp" alt="Dining room with an illuminated stair and terrace"></button>
+<header>
+<a class="brand" href="#top"><svg><use href="#arch"/></svg>Bungalow Interiors</a>
+<nav><a href="#gallery">Gallery <svg class="down"><use href="#arrow"/></svg></a><button id="shareSite"><svg><use href="#share"/></svg>Share</button></nav>
+</header>
+<div class="hero-bottom">
+<div class="title"><div class="eyebrow">Residential design</div><h1>Taupe <i>&amp;</i> Bronze</h1>
+<button id="caption"><span id="feature" aria-live="polite">Dining room</span><span class="divider"></span><span id="level">Ground floor</span><svg><use href="#expand"/></svg></button></div>
+<div class="controls"><span class="counter" id="counter">01</span><div class="line"><div id="progress"></div></div><span class="counter">05</span>
+<button class="circle" id="back" aria-label="Previous highlight"><svg class="left"><use href="#arrow"/></svg></button><button class="circle" id="forward" aria-label="Next highlight"><svg><use href="#arrow"/></svg></button></div>
+</div></section>
+<section id="gallery">
+<div class="gallery-bar"><h2>Room gallery <sup id="count">32</sup></h2>
+<div id="filters" role="group" aria-label="Filter gallery">
+<button data-filter="all" aria-pressed="true">All rooms</button>
+<button data-filter="ground">Ground floor</button>
+<button data-filter="first">First floor</button>
+<button data-filter="bed">Bedrooms</button>
+<button data-filter="bath">Bathrooms</button>
+</div></div>
+<div id="grid"></div>
+<noscript>Enable JavaScript to explore the full gallery.</noscript>
+</section></main>
+<footer><span>Bungalow Interiors &nbsp; / &nbsp; AI-generated design concepts</span><a href="#top">Back to top <svg class="up"><use href="#arrow"/></svg></a></footer>
+<dialog id="viewer" aria-labelledby="roomName">
+<div class="toolbar"><span id="index"></span><button id="shareView"><svg><use href="#share"/></svg>Share view</button><button id="close" aria-label="Close viewer"><svg><use href="#cross"/></svg></button></div>
+<div id="stage"><img id="photo" alt=""></div>
+<div class="bottom"><div aria-live="polite"><div id="floor"></div><h3 id="roomName"></h3></div>
+<div class="controls"><button class="circle" aria-label="Previous view" id="prev"><svg class="left"><use href="#arrow"/></svg></button><button class="circle" id="next" aria-label="Next view"><svg><use href="#arrow"/></svg></button></div></div>
+<div id="viewNotice" role="status"></div>
+</dialog>
+<div id="notice" role="status"></div>
+</body></html>
