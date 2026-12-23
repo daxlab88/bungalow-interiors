@@ -19,14 +19,17 @@ const rooms = [
  ['12d','Linen store','Built-in storage with open walnut niches'],
  ['12f','Back hall','A view from the back hall toward the open kitchen'],
  ['11a','Family lounge','Facing sofas beside the stair landing with a rust loveseat'],
- ['05a','Suite 2 · Bedroom','Bronze relief art and a marble accent alongside an upholstered bed','bed'],
+ ['05a','Suite 2 · Bedroom','An arched makeup mirror beside the upholstered bed, with a separate desk on the right','bed'],
+ ['05c','Suite 2 · Makeup table','An illuminated makeup mirror and ivory stool beside the bathroom door','vanity'],
  ['05b','Suite 2 · Wardrobe','A narrow dresser flanked by illuminated glass wardrobes'],
  ['10e','Suite 2 · Bathroom','A curved vanity and glass shower in warm travertine','bath'],
  ['04a','Suite 1 · Bedroom','A curtained sleeping bay beyond the two-person study','bed'],
+ ['04d','Suite 1 · Makeup table','A floating makeup table with a bronze arched mirror opposite the curtained bed','vanity'],
  ['04b','Suite 1 · Study','Matching oak desks and bronze lamps under an abstract print'],
  ['04c','Suite 1 · Wardrobe','Two rows of glass-fronted wardrobes framing a mirror'],
  ['10d','Suite 1 · Bathroom','A shower beside a wall-hung WC and stone-topped vanity','bath'],
  ['06a','Suite 3 · Bedroom','An upholstered bed with a sofa corner and writing desk','bed'],
+ ['06c','Suite 3 · Makeup table','Two shallow makeup drawers and a marble top opposite the foot of the bed','vanity'],
  ['06b','Suite 3 · Dressing room','An open passage between wardrobes to the bathroom'],
  ['10f','Suite 3 · Bathroom','A long stone vanity with a warm illuminated mirror','bath'],
  ['07a','Bedroom 4','A reading nook with two rust chairs and an upholstered bed','bed'],
@@ -36,7 +39,7 @@ const $=id=>document.getElementById(id), dialog=$('viewer')
 const highlights=['02a','05a','01a','11a','03a'].map(id=>rooms.find(r=>r.id===id))
 let feature=0, shown=rooms, selected, filter='all', lastHash='', timer
 const pad=n=>String(n).padStart(2,'0')
-const source=r=>'images/'+r.id+'.webp'
+const source=r=>'images/'+r.id+'.webp'+(r.id==='05a'?'?v=35':'')
 function moveFeature(step) {
  feature=(feature+step+highlights.length)%highlights.length
  const room=highlights[feature]
@@ -50,13 +53,14 @@ function moveFeature(step) {
 }
 function draw(value) {
  filter=value
- shown=rooms.filter(r=>filter==='all'||r.level===filter||r.kind===filter)
+ shown=rooms.filter(r=>filter==='all'||r.level===filter||r.kind===filter||(filter==='bed'&&r.kind==='vanity'))
+ if(value==='vanity')shown.sort((a,b)=>a.id.localeCompare(b.id))
  $('count').textContent=shown.length
  for(const b of $('filters').children)b.setAttribute('aria-pressed',b.dataset.filter===filter)
  $('grid').replaceChildren(...shown.map(room=>{
   const b=document.createElement('button')
   b.className='card'
-  b.innerHTML='<span class="picture"><img loading="lazy" decoding="async" src="images/'+room.id+'-sm.webp" alt="'+room.alt+'"><svg aria-hidden="true"><use href="#expand"/></svg></span><span class="info">'+room.name+'<small>'+room.floor+'</small></span>'
+  b.innerHTML='<span class="picture"><img loading="lazy" decoding="async" src="images/'+room.id+'-sm.webp'+(room.id==='05a'?'?v=35':'')+'" alt="'+room.alt+'"><svg aria-hidden="true"><use href="#expand"/></svg></span><span class="info">'+room.name+'<small>'+room.floor+'</small></span>'
   b.onclick=()=>openRoom(room)
   return b
  }))
@@ -83,6 +87,12 @@ function move(step){
  display(room)
 }
 function sync(){
+ if(location.hash==='#makeup-tables'){
+  if(dialog.open)dialog.close()
+  if(filter!=='vanity')draw('vanity')
+  $('gallery').scrollIntoView({behavior:'instant'})
+  return
+ }
  const room=rooms.find(r=>location.hash==='#view-'+r.id)
  if(room){
   if(!shown.includes(room))draw('all')
@@ -126,7 +136,10 @@ $('prev').onclick=()=>move(-1)
 $('close').onclick=closeRoom
 $('shareSite').onclick=()=>share(null)
 $('shareView').onclick=()=>share(selected)
-for(const b of $('filters').children)b.onclick=()=>draw(b.dataset.filter)
+for(const b of $('filters').children)b.onclick=()=>{
+ draw(b.dataset.filter)
+ if(filter==='vanity'||location.hash==='#makeup-tables')history.replaceState(null,'',filter==='vanity'?'#makeup-tables':'#gallery')
+}
 dialog.addEventListener('cancel',e=>{e.preventDefault();closeRoom()})
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey)return
